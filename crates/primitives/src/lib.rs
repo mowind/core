@@ -14,6 +14,8 @@ extern crate alloc;
 use paste as _;
 #[cfg(feature = "sha3-keccak")]
 use sha3 as _;
+#[cfg(feature = "sm")]
+use sm3 as _;
 use tiny_keccak as _;
 
 #[cfg(feature = "postgres")]
@@ -63,8 +65,7 @@ pub use utils::{eip191_hash_message, keccak256, Keccak256};
 
 #[doc(no_inline)]
 pub use {
-    ::bytes,
-    ::hex,
+    ::bytes, ::hex,
     hex_literal::{self, hex},
     ruint::{self, uint, Uint},
 };

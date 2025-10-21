@@ -65,6 +65,7 @@ impl<'de, const N: usize> Deserialize<'de> for FixedBytes<N> {
     }
 }
 
+#[cfg(not(feature = "sm"))]
 #[cfg(test)]
 mod tests {
     use super::*;

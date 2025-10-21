@@ -1,17 +1,30 @@
 use ast::Spanned;
 use proc_macro2::{Span, TokenStream};
 use quote::ToTokens;
+#[cfg(not(feature = "sm"))]
 use tiny_keccak::{Hasher, Keccak};
+#[cfg(feature = "sm")]
+use sm3::{Digest, Sm3};
 
 /// Simple interface to the [`keccak256`] hash function.
 ///
 /// [`keccak256`]: https://en.wikipedia.org/wiki/SHA-3
 pub(crate) fn keccak256<T: AsRef<[u8]>>(bytes: T) -> [u8; 32] {
-    let mut output = [0u8; 32];
-    let mut hasher = Keccak::v256();
-    hasher.update(bytes.as_ref());
-    hasher.finalize(&mut output);
-    output
+    #[cfg(feature = "sm")]
+    {
+        let mut hasher = Sm3::new();
+        hasher.update(bytes.as_ref());
+        let sm3_out = hasher.finalize();
+        sm3_out.into()
+    }
+    #[cfg(not(feature = "sm"))]
+    {
+        let mut output = [0u8; 32];
+        let mut hasher = Keccak::v256();
+        hasher.update(bytes.as_ref());
+        hasher.finalize(&mut output);
+        output
+    }
 }
 
 pub(crate) fn selector<T: AsRef<[u8]>>(bytes: T) -> ExprArray<u8> {

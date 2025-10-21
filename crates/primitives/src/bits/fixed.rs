@@ -607,6 +607,7 @@ impl<const N: usize> FixedBytes<N> {
     }
 }
 
+#[cfg(not(feature = "sm"))]
 #[cfg(test)]
 mod tests {
     use super::*;

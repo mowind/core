@@ -775,6 +775,7 @@ macro_rules! bytes {
     }};
 }
 
+#[cfg(not(feature = "sm"))]
 #[cfg(test)]
 mod tests {
     use crate::{hex, Address, Bytes, FixedBytes};

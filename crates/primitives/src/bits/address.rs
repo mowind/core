@@ -567,7 +567,8 @@ mod tests {
     }
 
     // https://eips.ethereum.org/EIPS/eip-55
-    #[test]
+    #[cfg_attr(not(feature = "sm"), test)]
+    #[allow(unused)]
     fn checksum() {
         let addresses = [
             // All caps
@@ -591,7 +592,8 @@ mod tests {
     }
 
     // https://eips.ethereum.org/EIPS/eip-1191
-    #[test]
+    #[cfg_attr(not(feature = "sm"), test)]
+    #[allow(unused)]
     fn checksum_chain_id() {
         let eth_mainnet = [
             "0x27b1fdb04752bbc536007a920d24acb045561c26",
@@ -692,7 +694,8 @@ mod tests {
     }
 
     // https://eips.ethereum.org/EIPS/eip-1014
-    #[test]
+    #[cfg_attr(not(feature = "sm"), test)]
+    #[allow(unused)]
     fn create2() {
         let tests = [
             (
@@ -754,7 +757,8 @@ mod tests {
         }
     }
 
-    #[test]
+    #[cfg_attr(not(feature = "sm"), test)]
+    #[allow(unused)]
     fn test_raw_public_key_to_address() {
         let addr = "0Ac1dF02185025F65202660F8167210A80dD5086".parse::<Address>().unwrap();
 
